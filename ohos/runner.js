@@ -27,6 +27,7 @@ process.env.HOME = DATA_DIR
 
 const ds = require('@blue-frontier/dev-sidecar')
 const { api, status } = ds
+const { sanitizeIntercepts } = require('./intercept-null-fix')
 
 // 上游 defaultConfig.app.mode 的值（packages/core/src/config/index.js）。
 // app.mode 缺失时用它兜底 —— 不能用 'safe'：
@@ -83,6 +84,11 @@ function configure () {
   // 落盘后 reload 依然读得到，开关不会被冲掉 —— 与上游 GUI 在 modeChange 里
   // 「applyMode + save + restart」的做法一致。
   applyModeSemantics(conf)
+  // 剔除值为 null 的拦截规则（见 intercept-null-fix.js）。
+  // 上游只在 matchHostname 一路清洗，buildIntercepts 这一路漏了，
+  // 遇到 intercepts[host][path] === null 时下游读 null.script 会崩。
+  // 在配置进入核心之前清掉，上游代码保持零改动。
+  sanitizeIntercepts(conf)
   // 日志落到应用目录，方便排障
   conf.app.logFileSavePath = path.join(DATA_DIR, 'logs')
   conf.app.logDisabled = false
@@ -121,6 +127,7 @@ async function main () {
         try {
           const cur = api.config.get()
           applyModeSemantics(cur)
+          sanitizeIntercepts(cur)
           const saved = api.config.save(cur)
           api.log.info('远程配置已应用，当前模式:', (saved.allConfig || cur).app.mode)
         } catch (e) {
