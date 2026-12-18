@@ -23,3 +23,9 @@ gen
 .claude
 .workbuddy-ai/
 atlas.facets.json
+# OHOS 移植层：运行时数据（含 CA 私钥、证书、配置、日志），不入库
+ohos/.data/
+ohos/test/node_modules/
+
+# DevEco Studio 自动生成
+.arts/
