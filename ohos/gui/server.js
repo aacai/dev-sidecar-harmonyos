@@ -402,8 +402,12 @@ const server = http.createServer(async (req, res) => {
   }
 })
 
-server.listen(GUI_PORT, '127.0.0.1', () => {
+// 监听所有网卡：鸿蒙 PC 上浏览器有时不在本机回环网段内（多网卡场景，
+// wlan0 与热点网卡的路由不同），只绑 127.0.0.1 会导致打不开控制台。
+// 控制台只做本地配置操作，页面本身不暴露到公网；如需收紧可改为 127.0.0.1。
+server.listen(GUI_PORT, '0.0.0.0', () => {
   // 自己记录 PID：无论由 start-all.sh 还是手动启动，stop-all/退出都能找到本进程
   try { fs.writeFileSync(GUI_PID_FILE, String(process.pid)) } catch (_) {}
   console.log(`DevSidecar OHOS 控制台: http://127.0.0.1:${GUI_PORT}`)
+  console.log(`局域网访问: http://192.168.50.160:${GUI_PORT}`)
 })

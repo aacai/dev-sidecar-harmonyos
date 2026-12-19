@@ -230,7 +230,9 @@ function createBridge (ds, ctx) {
     }
   })
 
-  server.listen(BRIDGE_PORT, '127.0.0.1', () => {
+  // 桥接层同样监听所有网卡：控制台可能不在本机回环网段内（鸿蒙多网卡场景）。
+  // 桥接层能开关代理、改配置，只应在本机/局域网使用，不要暴露到公网。
+  server.listen(BRIDGE_PORT, '0.0.0.0', () => {
     console.log(`[bridge] 核心桥接接口: http://127.0.0.1:${BRIDGE_PORT}`)
   })
 

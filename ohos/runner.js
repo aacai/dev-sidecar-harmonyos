@@ -37,6 +37,24 @@ const { sanitizeIntercepts } = require('./intercept-null-fix')
 const DEFAULT_MODE = 'default'
 
 /**
+ * 读取用户配置里显式写过的 server.host。
+ *
+ * 上游 save() 用 doDiff(默认+远程, 新配置) 只把「差异」写进 config.json，
+ * 所以用户显式设置过的值会落盘、并在下次启动时读得回来。
+ * 这里用它判断「用户是否主动指定过绑定地址」——没有才用移植层的默认值。
+ */
+function readUserHost () {
+  try {
+    const userCfgPath = path.join(DATA_DIR, '.dev-sidecar', 'config.json')
+    const userCfg = JSON.parse(fs.readFileSync(userCfgPath, 'utf8'))
+    const host = userCfg && userCfg.server && userCfg.server.host
+    return typeof host === 'string' && host ? host : null
+  } catch (_) {
+    return null
+  }
+}
+
+/**
  * 按模式写入拦截/测速/增强开关，语义与上游 GUI 的 applyMode 完全一致
  * （见 packages/gui/src/view/pages/index.vue）：
  *   safe   —— 关闭拦截、开启测速、关闭增强
@@ -69,6 +87,15 @@ function configure () {
 
   const conf = api.config.get()
   conf.server.enabled = true
+  // 代理端口的绑定地址（上游原生配置项 server.host，默认 127.0.0.1）。
+  //
+  // 鸿蒙 PC 是多网卡设备（wlan0 / 热点 / P2P 各占一个网段），
+  // 浏览器与被代理的应用不一定都走回环网段，只绑 127.0.0.1 会连不上代理。
+  // 默认放开到 0.0.0.0，让各网卡上的客户端都能使用代理；
+  // 若用户在 config.json 里显式写过 server.host，则尊重用户的选择。
+  if (!readUserHost()) {
+    conf.server.host = '0.0.0.0'
+  }
   // 系统代理由用户手动设置，核心不调用 sysproxy（该包无 arm64/ohos 二进制）
   conf.proxy.enabled = false
   conf.proxy.setEnv = false
