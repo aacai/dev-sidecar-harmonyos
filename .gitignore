@@ -2,8 +2,9 @@
 .idea
 *.iml
 
-# vscode settings files
-.vscode
+# vscode settings files（放行共享的 HAP 构建 tasks）
+.vscode/*
+!.vscode/tasks.json
 
 # Mac
 .DS_Store

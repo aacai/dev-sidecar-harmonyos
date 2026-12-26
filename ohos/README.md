@@ -58,7 +58,12 @@ hvigorw.bat assembleHap --mode module -p module=entry@default -p product=default
 # 产物：ohos\hap\entry\build\default\outputs\default\entry-default-unsigned.hap
 ```
 
-或用 DevEco Studio 打开 `ohos/hap/` 签名构建；`sh build-hap.sh` / `sh install-hap.sh` 提供等价的脚本封装（真机安装需签名包）。
+或用 **VSCode 任务**（`.vscode/tasks.json`，`Ctrl+Shift+B` 默认触发 `OHOS: 构建 HAP`）：
+`ohos/build-hap.js` 会自动发现 `hvigorw` / `hdc`（PATH、环境变量或常见安装目录）并按需补齐 `.npmrc`，
+不写死本机路径；另有「构建并安装 HAP」「清理 HAP 构建产物」「接口契约测试」三个任务。
+等价命令为 `sh build-hap.sh [--install] [--clean] [--release]` 或 `node ohos/build-hap.js`；
+DevEco Studio 打开 `ohos/hap/` 亦可签名构建（真机安装需签名包）。
+
 打开桌面上的 **DevSidecar** 应用即可操作，无需浏览器。
 
 ## 目录职责
