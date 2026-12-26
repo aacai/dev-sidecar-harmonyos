@@ -27,5 +27,9 @@ atlas.facets.json
 ohos/.data/
 ohos/test/node_modules/
 
-# DevEco Studio 自动生成
+# DevEco Studio / hvigor 自动生成
 .arts/
+ohos/hap/.hvigor/
+ohos/hap/oh_modules/
+ohos/hap/build/
+ohos/hap/entry/build/

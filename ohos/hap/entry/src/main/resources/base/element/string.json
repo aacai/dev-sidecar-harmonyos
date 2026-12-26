@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "DevSidecar 鸿蒙 PC 控制台"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "DevSidecar 主界面"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "DevSidecar"
+    },
+    {
+      "name": "internet_permission_reason",
+      "value": "用于访问本机核心代理桥接接口"
+    }
+  ]
+}

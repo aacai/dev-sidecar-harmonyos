@@ -1,9 +1,0 @@
-{
-  "name": "dev-sidecar-ohos-ui-test",
-  "version": "1.0.0",
-  "private": true,
-  "description": "控制台 UI 的 jsdom 交互测试（与运行时依赖隔离）",
-  "dependencies": {
-    "jsdom": "^26.0.0"
-  }
-}

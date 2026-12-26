@@ -1,6 +1,6 @@
 ### Ⅰ. 描述此PR的作用：
 
-新增鸿蒙（HarmonyOS）PC 移植层 `ohos/`，让 dev-sidecar 能在鸿蒙 PC 上以纯 Node.js 方式运行，无需 Electron 桌面端。
+新增鸿蒙（HarmonyOS）PC 移植层 `ohos/`，以 Node.js 核心 + ArkTS/ArkUI 原生 HAP 前端的方式运行 dev-sidecar，无需 Electron 桌面端，也不通过浏览器端口打开界面。
 
 上游 `packages/` 与 `vendor/ds-core` **零改动**，全部新增代码集中在 `ohos/` 目录。
 
@@ -9,8 +9,8 @@
 | 文件 | 作用 |
 | --- | --- |
 | `ohos/runner.js` | Node 运行器，加载上游 `packages/core` 的 api，复用原生 `sni` / `proxy` / `preSetIpList` / `dns.mapping` 与配置合并语义 |
-| `ohos/core-bridge.js` | 桥接层，把上游 api 暴露给本地控制台（状态 / 配置 / 模式 / 插件 / 流量 / 启停），并做代理子进程守护 |
-| `ohos/gui/` | 本地 Web 控制台，覆盖上游 13 个 server tab、插件页、证书安装引导、代理开关与退出确认 |
+| `ohos/core-bridge.js` | 桥接层，把上游 api 暴露给 HAP 前端（状态 / 配置 / 模式 / 插件 / 流量 / 证书 / 测速 / 启停），并做代理子进程守护 |
+| `ohos/hap/` | ArkTS / ArkUI 原生 HAP 前端，覆盖上游 13 个 server tab、插件页、证书安装引导、代理开关与退出确认，不通过浏览器打开 |
 | `ohos/start.sh` `start-all.sh` `stop-all.sh` `ensure-links.sh` | 幂等启停、软链自修复、残留进程清理 |
 
 平台差异的处理：
@@ -28,6 +28,6 @@
 
 ### Ⅲ. 界面变化截屏
 
-控制台为本地 Web 页面（`http://127.0.0.1:31182`），界面结构对齐上游 Electron 版：首页、13 个加速服务配置页、插件页、证书安装引导抽屉。
+前端为 ArkTS / ArkUI 原生 HAP 应用（`ohos/hap/`，设备类型 `2in1`），不再通过浏览器端口打开；界面结构对齐上游 Electron 版：首页、13 个加速服务配置页、插件页、证书安装引导抽屉。
 
 <!-- 待补充：首页、拦截设置、DNS 设置、证书安装抽屉的界面截屏 -->
